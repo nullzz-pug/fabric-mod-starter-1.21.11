@@ -687,6 +687,7 @@ def generate_item_json():
         "key.xianxia.meditate": "打坐 / 收功",
         "key.xianxia.breakthrough": "尝试破境",
         "key.xianxia.technique": "施展当前功法",
+        "key.xianxia.toggle_hud": "显示 / 隐藏修炼面板",
     }
     en = {
         "item.xianxia.spirit_dust": "Spirit Dust",
@@ -710,6 +711,7 @@ def generate_item_json():
         "key.xianxia.meditate": "Meditate / Stop",
         "key.xianxia.breakthrough": "Attempt Breakthrough",
         "key.xianxia.technique": "Cast Technique",
+        "key.xianxia.toggle_hud": "Toggle Cultivation HUD",
     }
     for item_id, (cn, eng) in {**MATERIAL_NAMES, **PILL_NAMES, **MANUAL_NAMES}.items():
         zh[f"item.xianxia.{item_id}"] = cn

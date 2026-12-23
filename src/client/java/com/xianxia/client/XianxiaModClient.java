@@ -19,11 +19,13 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import org.lwjgl.glfw.GLFW;
@@ -33,6 +35,7 @@ public class XianxiaModClient implements ClientModInitializer {
 	public static KeyMapping meditateKey;
 	public static KeyMapping breakthroughKey;
 	public static KeyMapping techniqueKey;
+	public static KeyMapping hudKey;
 
 	@Override
 	public void onInitializeClient() {
@@ -84,6 +87,8 @@ public class XianxiaModClient implements ClientModInitializer {
 				"key.xianxia.breakthrough", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, KEY_CATEGORY));
 		techniqueKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
 				"key.xianxia.technique", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, KEY_CATEGORY));
+		hudKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+				"key.xianxia.toggle_hud", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, KEY_CATEGORY));
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			if (client.player == null) {
@@ -97,6 +102,11 @@ public class XianxiaModClient implements ClientModInitializer {
 			}
 			while (techniqueKey.consumeClick()) {
 				sendAction(ActionC2SPayload.Action.CAST_TECHNIQUE);
+			}
+			while (hudKey.consumeClick()) {
+				boolean shown = XianxiaHud.toggle();
+				client.player.displayClientMessage(Component.literal(shown ? "修炼面板已显示" : "修炼面板已隐藏（按 H 恢复）")
+						.withStyle(shown ? ChatFormatting.GOLD : ChatFormatting.GRAY), true);
 			}
 		});
 

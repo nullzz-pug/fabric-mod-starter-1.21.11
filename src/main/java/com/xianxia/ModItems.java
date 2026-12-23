@@ -78,7 +78,8 @@ public final class ModItems {
 	}
 
 	public static void register() {
-		// Static initialization performs registration.
+		// 模组物品只进入独立的「凡尘仙途」创造标签页，不混入原版标签页。
+		// CREATIVE_TAB 的 displayItems 已按 ALL_ITEMS 顺序输出全部丹药、玉简、灵材与任务书。
 	}
 
 	public static Item pill(PillType type) {
