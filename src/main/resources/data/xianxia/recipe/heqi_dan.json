@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "GDG",
+    "SS "
+  ],
+  "key": {
+    "S": "xianxia:spirit_dust",
+    "G": "minecraft:glow_berries",
+    "D": "xianxia:demon_core"
+  },
+  "result": {
+    "id": "xianxia:heqi_dan",
+    "count": 1
+  }
+}

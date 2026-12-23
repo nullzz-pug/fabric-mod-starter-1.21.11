@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:amethyst_shard",
+    "minecraft:amethyst_shard",
+    "minecraft:amethyst_shard",
+    "xianxia:fox_orb",
+    "xianxia:spirit_dust",
+    "xianxia:spirit_dust"
+  ],
+  "result": {
+    "id": "xianxia:dayan_manual",
+    "count": 1
+  }
+}

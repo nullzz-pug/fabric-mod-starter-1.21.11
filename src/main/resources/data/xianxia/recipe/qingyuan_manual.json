@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "xianxia:wolf_fang",
+    "xianxia:wolf_fang",
+    "xianxia:spirit_dust",
+    "xianxia:spirit_dust"
+  ],
+  "result": {
+    "id": "xianxia:qingyuan_manual",
+    "count": 1
+  }
+}

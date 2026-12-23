@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CFC",
+    "DKD",
+    "CFC"
+  ],
+  "key": {
+    "C": "xianxia:frost_crystal",
+    "F": "xianxia:spirit_dust",
+    "D": "xianxia:demon_core",
+    "K": "minecraft:diamond"
+  },
+  "result": {
+    "id": "xianxia:xuanbing_dan",
+    "count": 1
+  }
+}

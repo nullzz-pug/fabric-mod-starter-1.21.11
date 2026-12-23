@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DOD",
+    "GTG",
+    "DOD"
+  ],
+  "key": {
+    "D": "xianxia:demon_core",
+    "O": "xianxia:fox_orb",
+    "G": "minecraft:diamond",
+    "T": "minecraft:ghast_tear"
+  },
+  "result": {
+    "id": "xianxia:ningying_dan",
+    "count": 1
+  }
+}

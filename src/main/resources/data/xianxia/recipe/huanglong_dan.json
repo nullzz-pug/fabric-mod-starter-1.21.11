@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "xianxia:spirit_dust",
+    "xianxia:spirit_dust",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "xianxia:huanglong_dan",
+    "count": 2
+  }
+}

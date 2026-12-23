@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SOS",
+    "ADA",
+    "SOS"
+  ],
+  "key": {
+    "S": "xianxia:spirit_dust",
+    "O": "xianxia:fox_orb",
+    "A": "minecraft:amethyst_cluster",
+    "D": "xianxia:demon_core"
+  },
+  "result": {
+    "id": "xianxia:huashen_dan",
+    "count": 1
+  }
+}

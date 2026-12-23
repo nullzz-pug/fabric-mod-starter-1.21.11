@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SOS",
+    "PNP",
+    "TOT"
+  ],
+  "key": {
+    "S": "xianxia:spirit_dust",
+    "O": "xianxia:fox_orb",
+    "P": "xianxia:ironhide_plate",
+    "N": "minecraft:nether_star",
+    "T": "minecraft:ghast_tear"
+  },
+  "result": {
+    "id": "xianxia:feisheng_dan",
+    "count": 1
+  }
+}

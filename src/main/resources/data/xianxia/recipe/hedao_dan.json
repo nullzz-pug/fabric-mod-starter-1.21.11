@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OPO",
+    "PEP",
+    "OEO"
+  ],
+  "key": {
+    "O": "xianxia:fox_orb",
+    "P": "xianxia:ironhide_plate",
+    "E": "minecraft:ender_eye"
+  },
+  "result": {
+    "id": "xianxia:hedao_dan",
+    "count": 1
+  }
+}

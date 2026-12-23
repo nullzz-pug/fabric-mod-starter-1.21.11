@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "POP",
+    "EDE",
+    "PDP"
+  ],
+  "key": {
+    "P": "xianxia:ironhide_plate",
+    "O": "xianxia:fox_orb",
+    "E": "minecraft:ender_pearl",
+    "D": "xianxia:demon_core"
+  },
+  "result": {
+    "id": "xianxia:poxu_dan",
+    "count": 1
+  }
+}

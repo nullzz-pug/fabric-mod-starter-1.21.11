@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BDB",
+    "GOG",
+    "BDB"
+  ],
+  "key": {
+    "B": "xianxia:blaze_mane",
+    "D": "xianxia:demon_core",
+    "G": "minecraft:glow_berries",
+    "O": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "xianxia:yansui_dan",
+    "count": 1
+  }
+}
