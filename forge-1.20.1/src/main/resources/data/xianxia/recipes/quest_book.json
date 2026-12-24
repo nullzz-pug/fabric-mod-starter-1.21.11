@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "minecraft:gold_nugget"
+    },
+    {
+      "item": "minecraft:gold_nugget"
+    },
+    {
+      "item": "xianxia:spirit_dust"
+    },
+    {
+      "item": "xianxia:spirit_dust"
+    }
+  ],
+  "result": {
+    "item": "xianxia:quest_book",
+    "count": 1
+  }
+}

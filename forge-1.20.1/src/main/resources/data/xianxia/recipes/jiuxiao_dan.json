@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TFT",
+    "DAD",
+    "TFT"
+  ],
+  "key": {
+    "T": {
+      "item": "xianxia:thunder_feather"
+    },
+    "F": {
+      "item": "xianxia:spirit_dust"
+    },
+    "D": {
+      "item": "xianxia:demon_core"
+    },
+    "A": {
+      "item": "minecraft:amethyst_cluster"
+    }
+  },
+  "result": {
+    "item": "xianxia:jiuxiao_dan",
+    "count": 1
+  }
+}

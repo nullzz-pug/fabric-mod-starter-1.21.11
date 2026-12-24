@@ -22,6 +22,15 @@ loom {
 	}
 }
 
+sourceSets {
+	main {
+		java.srcDir 'updater/src/main/java'
+	}
+	client {
+		java.srcDir 'updater/src/client/java'
+	}
+}
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OPO",
+    "PSP",
+    "OPO"
+  ],
+  "key": {
+    "O": {
+      "item": "xianxia:fox_orb"
+    },
+    "P": {
+      "item": "xianxia:ironhide_plate"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "item": "xianxia:daluo_dan",
+    "count": 1
+  }
+}

@@ -38,3 +38,9 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# release staging and local Forge caches
+/dist/
+forge-1.20.1/cache-download/
+forge-1.20.1/dl_*.py
+build-*.log

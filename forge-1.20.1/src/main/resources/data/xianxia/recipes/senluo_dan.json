@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GCG",
+    "DND",
+    "GCG"
+  ],
+  "key": {
+    "G": {
+      "item": "xianxia:gloom_claw"
+    },
+    "C": {
+      "item": "xianxia:spirit_dust"
+    },
+    "D": {
+      "item": "xianxia:demon_core"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "item": "xianxia:senluo_dan",
+    "count": 1
+  }
+}

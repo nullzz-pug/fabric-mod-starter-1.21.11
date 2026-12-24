@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DOD",
+    "PAP",
+    "DOD"
+  ],
+  "key": {
+    "D": {
+      "item": "xianxia:demon_core"
+    },
+    "O": {
+      "item": "xianxia:fox_orb"
+    },
+    "P": {
+      "item": "xianxia:ironhide_plate"
+    },
+    "A": {
+      "item": "minecraft:amethyst_cluster"
+    }
+  },
+  "result": {
+    "item": "xianxia:dujie_dan",
+    "count": 1
+  }
+}

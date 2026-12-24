@@ -128,6 +128,7 @@ public class XianxiaModClient implements ClientModInitializer {
 		});
 
 		HudRenderCallback.EVENT.register(new XianxiaHud());
+		UpdateFabricHooks.register();
 	}
 
 	@SuppressWarnings({"unchecked", "rawtypes"})

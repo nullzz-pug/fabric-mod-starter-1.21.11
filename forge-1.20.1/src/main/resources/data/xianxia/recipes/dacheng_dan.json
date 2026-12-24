@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "ONO",
+    "SOS"
+  ],
+  "key": {
+    "S": {
+      "item": "xianxia:spirit_dust"
+    },
+    "P": {
+      "item": "xianxia:ironhide_plate"
+    },
+    "O": {
+      "item": "xianxia:fox_orb"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "item": "xianxia:dacheng_dan",
+    "count": 1
+  }
+}

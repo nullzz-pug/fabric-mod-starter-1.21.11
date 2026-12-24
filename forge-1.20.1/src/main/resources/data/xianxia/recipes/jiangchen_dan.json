@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "DOD",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "item": "xianxia:spirit_dust"
+    },
+    "B": {
+      "item": "minecraft:blaze_powder"
+    },
+    "D": {
+      "item": "xianxia:demon_core"
+    },
+    "O": {
+      "item": "xianxia:fox_orb"
+    }
+  },
+  "result": {
+    "item": "xianxia:jiangchen_dan",
+    "count": 1
+  }
+}

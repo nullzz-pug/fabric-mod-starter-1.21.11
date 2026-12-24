@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SOS",
+    "DKD",
+    "SOS"
+  ],
+  "key": {
+    "S": {
+      "item": "xianxia:spirit_dust"
+    },
+    "O": {
+      "item": "xianxia:fox_orb"
+    },
+    "D": {
+      "item": "xianxia:demon_core"
+    },
+    "K": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "item": "xianxia:taiyi_dan",
+    "count": 1
+  }
+}

@@ -1,15 +1,47 @@
 # 凡尘仙途 · Xianxia Mod
 
-以凡人流修仙小说、动画为灵感的 **Minecraft 1.21.11 Fabric** 模组。从一介凡人开始打坐吐纳、炼丹服丹、参悟功法、猎取灵材，历经十一重境界，最终渡劫飞升。
+以凡人流修仙小说、动画为灵感的 **Minecraft 双加载器** 模组，同时提供 **Fabric 1.21.11** 与 **Forge 1.20.1** 版本。从一介凡人开始打坐吐纳、炼丹服丹、参悟功法、猎取灵材，历经十一重境界，最终渡劫飞升。
 
 所有 Java 代码、像素贴图、模型、数值与文本均为本项目原创；世界观与境界名称参考了《凡人修仙传》及通用修仙文化，未使用任何原作素材。
 
-> 当前版本：**v1.1.0**（直接坐地贴地盘坐、金边可隐藏 HUD、独立创造物品页）
+> 当前版本：**v1.2.0**（游戏内更新助手 + Forge 1.20.1 移植版）
 
 ![凡尘仙途 · 新版修炼面板与盘膝打坐](docs/screenshots/meditation_avatar.png)
 
+## v1.2.0：游戏内更新助手
+
+不用再去 GitHub 翻 Release。进入游戏主界面后，点击底部的 **「凡尘仙途 · 检查更新」**：
+
+1. 模组按当前加载器与游戏版本选择更新通道（`fabric-1.21.11` 或 `forge-1.20.1`），后台读取 Release 中的 `update-manifest.json`，显示当前版本、最新版本、更新说明与更新包文件名。
+2. 点击 **「一键更新并退出游戏」**，下载进度实时显示；下载完成后严格校验文件大小与 **SHA-256**，校验不通过会删除临时文件并留在错误页面，不会动当前可用的模组。
+3. 校验通过后，助手自动退出游戏，由独立的小型更新进程等待 Minecraft 的 JAR 文件锁释放，再把新包原子替换到当前 mods 位置；旧包保存为 `previous.jar.backup`，可回滚。
+4. 重新打开游戏，主界面会显示「已是最新版本」。**同加载器、同游戏版本**下，原有存档可直接继续，修为、功法、任务与背包数据保留。Fabric 1.21.11 的旧世界不能直接拿到 Forge 1.20.1 打开，请使用对应加载器的世界。
+
+JAR 内已烧录已加载模组的类，JVM 不允许在不重启的情况下热替换它，所以最后的换包发生在游戏退出之后；玩家只需要点一次按钮，无需手动找文件、复制或改名。更新日志位于版本隔离目录的 `xianxia-updater/<通道>/helper.log`；开发调试可通过系统属性 `xianxia.update.feed` 或游戏目录 `config/xianxia-updater.properties` 的 `feedUrl=` 指定测试清单，正式版默认读取 GitHub 最新 Release。
+
+![主界面上的检查更新按钮](docs/screenshots/updater_title.png)
+
+| 发现新版本 | 换包重启后已是最新 |
+| --- | --- |
+| ![发现更新](docs/screenshots/updater_available.png) | ![已是最新](docs/screenshots/updater_latest.png) |
+
+更新完成后，原来的 Fabric 1.21.11 世界正常载入：
+
+![更新后载入旧存档](docs/screenshots/updater_old_world.png)
+
+### Forge 1.20.1 移植版
+
+`forge-1.20.1/` 是独立的 ForgeGradle 7 工程，目标为 **Minecraft 1.20.1 + Forge 47.4.32 + Java 17**。它与 Fabric 版并行维护，共用 `updater/` 下的纯 Java + Gson 更新核心和同一份发布清单；Forge 侧使用 DeferredRegister、Player PersistentData、SimpleChannel、Forge 事件总线和 Mixin refmap 重新实现加载器胶水。更新通道独立，Forge 客户端只会收到 `xianxia-forge-1.20.1-*.jar`，不会误装 Fabric 包。
+
+![Forge 1.20.1 主界面与更新按钮](docs/screenshots/forge_title.png)
+
+![Forge 1.20.1 进入世界，HUD 正常](docs/screenshots/forge_world.png)
+
+![Forge 1.20.1 打坐与修为同步](docs/screenshots/forge_meditation.png)
+
 ## 已实现内容
 
+- **双加载器**：Fabric 1.21.11（Fabric Loader 0.20.1 / Fabric API 0.141.7）与 Forge 1.20.1（Forge 47.4.32）；两版玩法规则、数值、物品、贴图与中文文本一致。
 - **十一重境界、四十六次破境**：凡人 → 炼气期（十三层）→ 筑基期 → 结丹期 → 元婴期 → 化神期 → 炼虚期 → 合体期 → 大乘期 → 渡劫期 → 真仙（每境四阶：初期 / 中期 / 后期 / 圆满）。
 - **破境动画**：客户端全屏破境演出（灵气光柱、旋转星环、光点、标题与字幕），区分大境界突破 / 小境界突破、成功 / 失败；服务端同步粒子与音效。大境界突破获得短暂发光、伤害吸收与回满生命。
 - **越往后越难**：修为需求按指数增长，大境界突破基础成功率递减；破境失败损失当前修为的 15%（小阶段）或 25%（大境界）。
@@ -127,7 +159,7 @@
 
 ## 魔兽与掉落
 
-七种魔兽均会随主世界自然生成，沿用原版敌对生物规则（黑暗环境、和平难度不生成），也可通过 `/summon` 召唤。生成表通过 Fabric BiomeModifications 按群系注入：共 **47 条群系修改、覆盖 33 个主世界群系**。群系越深入、妖王体型越大，基础生命、攻击与护甲也越高。
+七种魔兽均会随主世界自然生成，沿用原版敌对生物规则（黑暗环境、和平难度不生成），也可通过 `/summon` 召唤。Fabric 版通过 BiomeModifications 按群系注入（47 条群系修改、覆盖 33 个主世界群系）；Forge 1.20.1 版使用数据驱动的 `data/xianxia/forge/biome_modifier/`（`forge:add_spawns`），并排除了 1.20.1 不存在的苍白之园。群系越深入、妖王体型越大，基础生命、攻击与护甲也越高。
 
 ### 入门与中立魔兽
 
@@ -144,7 +176,7 @@
 | 魔兽 | 生命 / 攻击 / 速度 / 护甲 | 生成群系与特性 | 专属掉落 |
 | --- | --- | --- | --- |
 | **赤焰炎狮** `xianxia:blazing_lion` | 180 / 14 / 0.32 / 6，击退抗性 0.3 | 沙漠、恶地（含侵蚀/疏林）、热带草原（含高原/风袭）、丛林（含稀疏/竹林）；免疫火焰，命中使目标着火 5 秒；权重 4，1–2 只 | 炎狮鬃毛 ×1–2、灵尘 ×2–4、妖丹 ×1（45% 额外 +1）、烈焰粉 ×1–3 |
-| **幽林魔熊** `xianxia:gloom_bear` | 230 / 16 / 0.27 / 8，击退抗性 0.7 | 黑森林、苍白之园、原始桦木林、原始松木/云杉针叶林、繁花森林；熊爪命中施加虚弱 4 秒；权重 3，1 只 | 幽林魔爪 ×1–2、灵尘 ×3–5、妖丹 ×1–3、玄甲碎片 ×0–2 |
+| **幽林魔熊** `xianxia:gloom_bear` | 230 / 16 / 0.27 / 8，击退抗性 0.7 | 黑森林、原始桦木林、原始松木/云杉针叶林、繁花森林（Fabric 1.21.11 另含苍白之园）；熊爪命中施加虚弱 4 秒；权重 3，1 只 | 幽林魔爪 ×1–2、灵尘 ×3–5、妖丹 ×1–3、玄甲碎片 ×0–2 |
 | **玄冰巨猿** `xianxia:frost_ape` | 260 / 18 / 0.25 / 10，击退抗性 0.8 | 雪原、雪地针叶林、冰刺之地、积雪山峰、尖峭山峰、雪坡、雪林；巨掌命中施加缓慢 II 4 秒；权重 2，1 只 | 冰魄寒晶 ×1–2、灵尘 ×3–5、妖丹 ×2–3 |
 | **雷霆金雕** `xianxia:thunder_roc` | 190 / 15 / 0.42 / 4，击退抗性 0.2 | 风袭丘陵（含砂砾丘陵/森林）、草甸、石峰、尖峭山峰、樱花树林；振翅滑翔，命中使目标发光 5 秒；权重 2，1 只 | 雷鹏翎羽 ×1–3、灵尘 ×3–5、妖丹 ×1–2 |
 
@@ -235,10 +267,10 @@
 
 ## 玩家数据与联机
 
-- 修炼数据通过 Fabric Data Attachment API 持久化到玩家身上，**死亡重生保留**（`copyOnDeath`）。
+- Fabric 版使用 Data Attachment API（`copyOnDeath`）；Forge 版使用玩家 `getPersistentData()` 下的 `xianxia_cultivation_v1` / `xianxia_quests_v1` NBT，在 `PlayerEvent.Clone` 时复制。两版均把修炼与任务数据存在玩家身上，**死亡重生保留**。旧数据字段按缺省值读取，同加载器同游戏版本升级时不要求重建世界。
 - 数据包含：境界、小境界、当前修为、当前功法、已学功法掩码、三门功法各自熟练度、打坐状态。
 - 任务进度保存在独立的 `QuestData` 附件（`claimed_mask` 已领取位掩码、打坐循环次数、服用修为丹数、成功破境次数、总击杀数与大型妖王击杀数），所有字段带默认值，**兼容更新前的旧存档**。
-- 状态由服务端计算并通过自定义 S2C 载荷同步；HUD 与破境动画由 S2C 载荷驱动，完整支持专用服务器与 LAN。
+- 状态由服务端计算并通过自定义 S2C 载荷同步；HUD 与破境动画由 S2C 载荷驱动。Fabric 版使用 `ClientPlayNetworking`/`PayloadTypeRegistry`，Forge 版使用 `SimpleChannel` 与 7 个消息类；均支持专用服务器与 LAN。
 - 打坐状态改变时向同维度所有玩家广播 `MeditationS2CPayload(entityId, meditating)`；新玩家加入时补发全员打坐状态，断线/重生时重建。客户端以实体 id 映射缓存，`PlayerModelMixin` 与 `MeditationEyelidsLayer` 据此驱动第三人称坐姿与闭目图层。
 - 服务端事件入口：`CultivationManager`、`QuestManager`；网络载荷：`com.xianxia.network`（`ActionC2S`、`QuestClaimC2S`、`QuestRequestC2S`、`SyncS2C`、`MeditationS2C`、`QuestSyncS2C`、`BreakthroughS2C`）。
 
@@ -285,14 +317,39 @@ src/client/resources/
   xianxia.client.mixins.json 客户端 Mixin 配置（仅环境 client）
 tools/generate_assets.py     像素贴图与 JSON 资源生成脚本
 docs/screenshots/            实机验证截图
+
+updater/src/main/java/com/xianxia/updater/   共享更新核心（纯 Java + Gson）
+  UpdateEntry.java / UpdateManifest.java     清理通道、版本、下载地址、SHA-256、发布说明
+  UpdateService.java                         GitHub Release 清单获取、版本比较、测试 feed 解析
+  UpdateInstaller.java                       下载、进度、校验、暂存、启动独立换包进程
+  helper/UpdateHelper.java                   仅依赖 JDK 的退出后换包器，保留旧包备份
+updater/src/client/java/com/xianxia/updater/client/
+  UpdateClientContext.java                   当前加载器通道、版本与游戏目录
+  UpdateScreen.java                          跨版本游戏内更新界面（Fabric 与 Forge 共用）
+
+forge-1.20.1/               独立 ForgeGradle 7 工程（Minecraft 1.20.1 / Forge 47.4.32）
+  src/main/java/com/xianxia/
+    XianxiaForge.java / ForgeEvents.java     Forge 入口、事件总线、命令与玩家生命周期
+    ModItems.java / ModAttachments.java      DeferredRegister、创造标签页、PersistentData
+    CultivationManager.java / QuestManager.java / ModEntities.java  服务端规则与注册适配
+    client/                                  HUD、按键、菜单、实体模型与渲染、闭眼图层
+    client/mixin/PlayerModelMixin.java       Forge 1.20.1 盘膝姿势 Mixin（带 refmap）
+    network/XianxiaNetworking.java           SimpleChannel 网络同步
+  src/main/resources/
+    META-INF/mods.toml                       Forge 元数据
+    xianxia.mixins.json                      Mixin 配置
+    data/xianxia/recipes/                    Forge 1.20.1 格式的 23 个配方
+    data/xianxia/forge/biome_modifier/       forge:add_spawns 群系生成
 ```
 
 ## 构建与运行
 
+### Fabric 1.21.11
+
 环境：Minecraft 1.21.11、Fabric Loader 0.20.1、Fabric API 0.141.7+1.21.11、Fabric Loom 1.20.2、Gradle Wrapper 9.9.4、Java 21 目标字节码；Gradle 守护进程需要 Java 25。
 
 ```powershell
-# 构建（产物：build/libs/xianxia-1.1.0.jar）
+# 构建（产物：build/libs/xianxia-1.2.0.jar 与源码包）
 .\gradlew.bat build
 
 # 仅编译
@@ -306,9 +363,31 @@ docs/screenshots/            实机验证截图
 python tools/generate_assets.py
 ```
 
-> 首次运行 `runClient` 时，`run/` 下是本地测试环境。修改代码后可用 `./gradlew runClient --args="--quickPlaySingleplayer <存档名>"` 快速进入测试存档。
+首次运行 `runClient` 时，`run/` 下是本地测试环境。修改代码后可用 `./gradlew runClient --args="--quickPlaySingleplayer <存档名>"` 快速进入测试存档。
+
+### Forge 1.20.1
+
+环境：Minecraft 1.20.1、Forge 47.4.32、ForgeGradle 7.0.42、Forge Renamer 1.1.8、Gradle Wrapper 9.9.4。Gradle 运行在 Java 25，模组目标字节码 Java 17；Forge 的正式重混淆任务（`renameJar`）需要 Java 8 工具链，Gradle 通过 foojay 自动发现/下载，或可在本机用 `org.gradle.java.installations.paths` 指向已安装的 JDK 8。
+
+```powershell
+cd forge-1.20.1
+# 构建（产物：build/libs/xianxia-forge-1.20.1-1.2.0.jar）
+.\gradlew.bat build
+
+# 开发客户端（首次会运行 Forge 的 mavenizer，下载并修补官方依赖）
+.\gradlew.bat runClient
+```
+
+Forge 工程通过 `../updater` 直接编译共享更新代码，因此构建时请保持仓库目录结构不变。Forge 的 Mixin 注解处理器根据官方映射生成 `xianxia.refmap.json`，再由 Renamer 将类名、方法名与 refmap 一并映射为生产环境 SRG 名；缺失该文件会导致游戏启动时 Mixin 准备失败。
 
 ## 验证记录
+
+### 2026-12-24 v1.2.0 更新助手与 Forge 移植
+
+- **构建**：Fabric `gradlew build --offline` 成功，产物 `build/libs/xianxia-1.2.0.jar`（240,612 字节）；Forge 工程 `gradlew build` 成功，产物 `xianxia-forge-1.20.1-1.2.0.jar`（238,622 字节），包含已重映射的类、`xianxia.mixins.json`、`xianxia.refmap.json`、更新助手类与 UTF-8 元数据。
+- **Fabric 更新全流程（PCL2 实机）**：临时安装内容标记为 v1.1.9 的测试包，指向本地清单启动后，主界面出现「凡尘仙途 · 检查更新」；界面发现 v1.2.0、展示说明，点击一键更新后自动退出。独立助手等待旧进程释放 JAR 锁，将下载且校验通过的 1.2.0 包替换进版本隔离 mods 目录并保留备份；重新打开游戏显示「已是最新版本 v1.2.0」，随后直接载入更新前的「凡尘仙途·初入修仙」世界，HUD、境界与修为数据正常。见上方更新截图。
+- **Forge 启动与注册**：PCL2 使用 Java 17 启动 Minecraft 1.20.1 / Forge 47.4.32；首次移植测试发现的延迟注册（物品必须在 supplier 内构造）、模型抽象方法、1.20.1 映射名与配方 ingredients/key 格式问题均已修复。最终日志无 Mixin 失败、无模组加载异常、无配方解析错误（仅离线测试账号的 Mojang 身份验证 401/令牌警告，与模组无关）。
+- **Forge 世界内实测**：主界面出现更新检查按钮；创建并进入新世界后 HUD 正常显示凡人/炼气修为；退出并换入重新构建的包后，同一 Forge 世界可继续进入，修为值保留。按 G 与执行 `/xiuxian meditate` 均由服务端进入打坐、同步状态并让 HUD 显示修为增长；`/xiuxian status` 输出境界、修为、功法与破境信息。物品、魔兽与任务书的 Forge 端完整回归尚未逐项实测，不能把 Fabric 旧版的逐项验证结果套用于 Forge 版。
 
 ### 2026-12-23 体验优化（PCL2 生产构建实测）
 
@@ -357,10 +436,14 @@ python tools/generate_assets.py
 ## 获取与支持
 
 - **GitHub 仓库（源码 / Issue / 版本发布）**：<https://github.com/nullzz-pug/fabric-mod-starter-1.21.11>
-- **v1.1.0 发布页（最新模组 JAR 与源码包下载）**：<https://github.com/nullzz-pug/fabric-mod-starter-1.21.11/releases/tag/v1.1.0>
+- **v1.2.0 最新发布页（双加载器 JAR、Fabric 源码包与更新清单）**：<https://github.com/nullzz-pug/fabric-mod-starter-1.21.11/releases/tag/v1.2.0>
+  - Fabric 1.21.11：`xianxia-fabric-1.21.11-1.2.0.jar`（安装到 Fabric 0.20.1 / Fabric API 0.141.7 对应的 mods 文件夹）
+  - Forge 1.20.1：`xianxia-forge-1.20.1-1.2.0.jar`（安装到 Forge 47.4.32 对应实例的 mods 文件夹，使用 Java 17）
+  - `update-manifest.json`：游戏内更新助手读取的发布清单，无需手动下载
+- **v1.1.0 旧版发布页**：<https://github.com/nullzz-pug/fabric-mod-starter-1.21.11/releases/tag/v1.1.0>
 - **v1.0.0 旧版发布页**：<https://github.com/nullzz-pug/fabric-mod-starter-1.21.11/releases/tag/v1.0.0>
-- **爱发电（赞助与创作动态）**：<https://ifdian.net/a/zongxuan>
-- 模组与全部源代码保持免费开源；如果愿意支持后续开发，可以通过爱发电赞助。
+- **爱发电（只发布创作与更新动态，不提供下载附件）**：<https://ifdian.net/a/zongxuan>
+- 模组安装包、更新清单与全部源代码只在 GitHub Releases / 本仓库免费发布；愿意支持后续开发可通过爱发电赞助。
 
 ## 授权与致谢
 

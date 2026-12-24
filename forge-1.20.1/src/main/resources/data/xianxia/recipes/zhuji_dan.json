@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "GDG",
+    "SAS"
+  ],
+  "key": {
+    "S": {
+      "item": "xianxia:spirit_dust"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "G": {
+      "item": "minecraft:glow_berries"
+    },
+    "D": {
+      "item": "xianxia:demon_core"
+    }
+  },
+  "result": {
+    "item": "xianxia:zhuji_dan",
+    "count": 1
+  }
+}

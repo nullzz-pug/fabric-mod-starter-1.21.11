@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "minecraft:oak_sapling"
+    },
+    {
+      "item": "minecraft:oak_sapling"
+    },
+    {
+      "item": "xianxia:spirit_dust"
+    },
+    {
+      "item": "xianxia:spirit_dust"
+    }
+  ],
+  "result": {
+    "item": "xianxia:changchun_manual",
+    "count": 1
+  }
+}

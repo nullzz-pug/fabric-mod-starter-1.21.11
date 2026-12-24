@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "DOD",
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "item": "xianxia:spirit_dust"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "D": {
+      "item": "xianxia:demon_core"
+    },
+    "O": {
+      "item": "xianxia:fox_orb"
+    }
+  },
+  "result": {
+    "item": "xianxia:haoyuan_dan",
+    "count": 1
+  }
+}
